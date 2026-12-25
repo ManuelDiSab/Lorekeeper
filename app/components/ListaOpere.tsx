@@ -41,6 +41,20 @@ export default function ListaOpere({ opere }: ListaOpereProps) {
         return a.annoUscita - b.annoUscita
     })
 
+    useEffect(() => {
+        function handleKeyDown(e: KeyboardEvent) {
+            if (e.key === 'Escape') {
+                setOrdine(ordine === 'cronologico' ? 'uscita' : 'cronologico')
+            }
+        }
+
+        document.addEventListener("keydown", handleKeyDown)
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown)
+        }
+    }, [ordine])
+
     return (
         <>
             <BottoneOrdine ordine={ordine} onClick={handleOrdine} />
