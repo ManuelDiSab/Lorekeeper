@@ -1,0 +1,39 @@
+"use client"
+
+import { useState } from "react"
+import { Opera } from "@/app/lib/opere"
+import BottoneOrdine from "@/app/components/BottoneOrdine"
+import OperaCard from "@/app/components/OperaCard"
+
+type ListaOpereProps = { opere: Opera[] }
+
+export default function ListaOpere({ opere }: ListaOpereProps) {
+    const [ordine, setOrdine] = useState<"uscita" | "cronologico">("uscita")
+
+    function handleOrdine() {
+        setOrdine(ordine === 'cronologico' ? 'uscita' : 'cronologico')
+    }
+
+
+    const ordinate: Opera[] = [...opere].sort((a, b) => {
+        if (ordine === 'cronologico') {
+            return a.ordineCronologico - b.ordineCronologico
+        }
+        return a.annoUscita - b.annoUscita
+    })
+
+    return (
+        <>
+            <BottoneOrdine ordine={ordine} onClick={handleOrdine} />
+
+            <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 list-none p-0">
+                {
+                    ordinate.length !== 0 && ordinate.map(
+                        opera => (
+                            <OperaCard opera={opera} key={opera.id} />
+                        )
+                    )
+                }
+            </ul></>
+    )
+}
