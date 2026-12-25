@@ -14,6 +14,7 @@ export default function ListaOpere({ opere }: ListaOpereProps) {
         setOrdine(ordine === 'cronologico' ? 'uscita' : 'cronologico')
     }
 
+    const percentuale = Math.round([...opere].filter(o => o.stato === 'finito').length / [...opere].filter(o => o.stato !== "saltato").length * 100)
 
     const ordinate: Opera[] = [...opere].sort((a, b) => {
         if (ordine === 'cronologico') {
@@ -25,7 +26,7 @@ export default function ListaOpere({ opere }: ListaOpereProps) {
     return (
         <>
             <BottoneOrdine ordine={ordine} onClick={handleOrdine} />
-
+            <p className="text-gray-200 my-2">Completamento: {percentuale}%</p>
             <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 list-none p-0">
                 {
                     ordinate.length !== 0 && ordinate.map(
