@@ -10,16 +10,28 @@ type ListaOpereProps = { opere: Opera[] }
 export default function ListaOpere({ opere }: ListaOpereProps) {
     const [ordine, setOrdine] = useState<"uscita" | "cronologico">("uscita")
 
+    const [lista, setLista] = useState<Opera[]>(opere)
+
+    function segnaComeFinito(id: string) {
+        setLista(
+            lista.map(
+                (o) => {
+                    if (o.id === id) return { ...o, stato: 'finito' }
+                    else return o
+                })
+        )
+    }
+
     function handleOrdine() {
         setOrdine(ordine === 'cronologico' ? 'uscita' : 'cronologico')
     }
 
-    const valide = opere.filter((o) => o.stato !== "saltato");
+    const valide = lista.filter((o) => o.stato !== "saltato");
     const finite = valide.filter((o) => o.stato === "finito");
 
     const percentuale = valide.length === 0 ? 0 : Math.round((finite.length / valide.length) * 100);
 
-    const ordinate: Opera[] = [...opere].sort((a, b) => {
+    const ordinate: Opera[] = [...lista].sort((a, b) => {
         if (ordine === 'cronologico') {
             return a.ordineCronologico - b.ordineCronologico
         }
@@ -34,7 +46,7 @@ export default function ListaOpere({ opere }: ListaOpereProps) {
                 {
                     ordinate.length !== 0 && ordinate.map(
                         opera => (
-                            <OperaCard opera={opera} key={opera.id} />
+                            <OperaCard onSegnaFinito={segnaComeFinito} opera={opera} key={opera.id} />
                         )
                     )
                 }
