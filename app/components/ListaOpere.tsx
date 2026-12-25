@@ -14,7 +14,10 @@ export default function ListaOpere({ opere }: ListaOpereProps) {
         setOrdine(ordine === 'cronologico' ? 'uscita' : 'cronologico')
     }
 
-    const percentuale = Math.round([...opere].filter(o => o.stato === 'finito').length / [...opere].filter(o => o.stato !== "saltato").length * 100)
+    const valide = opere.filter((o) => o.stato !== "saltato");
+    const finite = valide.filter((o) => o.stato === "finito");
+
+    const percentuale = valide.length === 0 ? 0 : Math.round((finite.length / valide.length) * 100);
 
     const ordinate: Opera[] = [...opere].sort((a, b) => {
         if (ordine === 'cronologico') {
