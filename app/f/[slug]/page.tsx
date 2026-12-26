@@ -1,4 +1,3 @@
-import FormVoto from "@/app/components/FormVoto"
 import ListaOpere from "@/app/components/ListaOpere"
 import { Franchise, franchise } from "@/app/lib/franchise"
 
@@ -8,7 +7,7 @@ type FranchisePageProps = {
 
 export default async function FranchisePage({ params }: FranchisePageProps) {
     const { slug } = await params
-
+    await new Promise((resolve) => setTimeout(resolve, 2000))
     const trovato: Franchise | undefined = franchise.find(
         (f) => f.slug === slug
     )
