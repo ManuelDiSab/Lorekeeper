@@ -1,5 +1,6 @@
 import ListaOpere from "@/app/components/ListaOpere"
 import { Franchise, franchise } from "@/app/lib/franchise"
+import { notFound } from "next/navigation"
 
 type FranchisePageProps = {
     params: Promise<{ slug: string }>
@@ -7,13 +8,12 @@ type FranchisePageProps = {
 
 export default async function FranchisePage({ params }: FranchisePageProps) {
     const { slug } = await params
-    await new Promise((resolve) => setTimeout(resolve, 2000))
     const trovato: Franchise | undefined = franchise.find(
         (f) => f.slug === slug
     )
 
     if (!trovato) {
-        return <p className="p-5 text-center">Franchise non trovato</p>
+        notFound()
     }
 
     return (
