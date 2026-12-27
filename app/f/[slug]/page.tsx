@@ -9,9 +9,9 @@ type FranchisePageProps = {
 
 export async function generateMetadata({ params }: FranchisePageProps): Promise<Metadata> {
     const { slug } = await params
-    const franchise = getFranchiseBySlug(slug)
-    if (franchise === undefined) return { title: "Franchise non trovato" }
-    return { title: franchise.nome }
+    const trovato = getFranchiseBySlug(slug)
+    if (trovato === undefined) return { title: "Franchise non trovato" }
+    return { title: trovato.nome }
 }
 
 export default async function FranchisePage({ params }: FranchisePageProps) {
