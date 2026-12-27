@@ -18,3 +18,7 @@ export const franchise: Franchise[] = [
         opere: opereStarWars
     }
 ]
+
+export function getFranchiseBySlug(slug: string): Franchise | undefined {
+    return franchise.find(f => f.slug === slug)
+}

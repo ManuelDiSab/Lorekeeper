@@ -31,9 +31,6 @@ export default function ListaOpere({ opere }: ListaOpereProps) {
 
     const percentuale = valide.length === 0 ? 0 : Math.round((finite.length / valide.length) * 100);
 
-    useEffect(() => {
-        document.title = `Lorekeeper ${percentuale}%`;
-    }, [percentuale]);
     const ordinate: Opera[] = [...lista].sort((a, b) => {
         if (ordine === 'cronologico') {
             return a.ordineCronologico - b.ordineCronologico
