@@ -1,6 +1,7 @@
 
 export type Opera = {
     id: string,
+    tmdbId?: number,
     titolo: string,
     tipo: 'film' | 'serie' | 'libro' | 'gioco',
     annoUscita: number,
@@ -12,6 +13,7 @@ export type Opera = {
 export const opereLotr: Opera[] = [
     {
         id: '1',
+        tmdbId: 120,
         titolo: "Il Signore degli Anelli - La Compagnia dell'Anello",
         tipo: 'film',
         annoUscita: 2001,
@@ -21,6 +23,7 @@ export const opereLotr: Opera[] = [
     },
     {
         id: '2',
+        tmdbId: 121,
         titolo: "Il Signore degli Anelli - Le due torri",
         tipo: 'film',
         annoUscita: 2002,
@@ -30,6 +33,7 @@ export const opereLotr: Opera[] = [
     },
     {
         id: '3',
+        tmdbId: 122,
         titolo: "Il Signore degli Anelli - Il ritorno del re",
         tipo: 'film',
         annoUscita: 2003,
