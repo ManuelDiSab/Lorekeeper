@@ -29,12 +29,18 @@ export default async function FranchisePage({ params }: FranchisePageProps) {
             // quindi le richieste partono tutte insieme
             async (opera) => {
                 if (!opera.tmdbId || opera.tipo !== 'film') return opera
-                const film = await getFilm(opera.tmdbId)
-                const annoInNumber = new Date(film.release_date).getFullYear()
-                return { ...opera, titolo: film.title, annoUscita: annoInNumber }
+                try {
+                    const film = await getFilm(opera.tmdbId)
+                    const annoInNumber = new Date(film.release_date).getFullYear()
+                    return { ...opera, titolo: film.title, annoUscita: annoInNumber }
+                } catch (err) {
+                    console.error("chiamata Tmdb fallita per fil con id: " + opera.tmdbId, err)
+                    return { ...opera, errorTmdb: true }
+                }
             }
         )
     )
+
 
 
     return (

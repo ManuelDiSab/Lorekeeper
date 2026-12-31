@@ -7,7 +7,8 @@ export type Opera = {
     annoUscita: number,
     stato?: 'da-fare' | 'in-corso' | 'finito' | 'saltato',
     voto?: number,
-    ordineCronologico: number
+    ordineCronologico: number,
+    errorTmdb?: boolean
 }
 
 export const opereLotr: Opera[] = [

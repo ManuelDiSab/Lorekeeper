@@ -30,6 +30,7 @@ export default function OperaCard({ opera, onSegnaFinito }: OperaCardProps) {
 
     return <li className="border-fuchsia-700 border-2 p-4 rounded-md bg-blue-950">
         <h2 className={`${opera.stato === 'saltato' ? 'line-through' : ''} font-sans font-bold`}>{opera.titolo}</h2>
+        {opera.errorTmdb && <p className="text-red-700">Dati tmdb non disponibili</p>}
         {opera.stato && <p className="text-sm">Stato: {opera.stato}</p>}
         {opera.voto !== undefined && <p>Voto: <span className={getVoteColor(opera.voto)}>{opera.voto}</span></p>}
         <h3 className="text-sm text-gray-400">Uscita: {opera.annoUscita}</h3>
