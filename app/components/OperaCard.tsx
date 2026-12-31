@@ -1,5 +1,4 @@
 import { Opera } from "@/app/lib/opere"
-
 type OperaCardProps = {
     opera: Opera,
     onSegnaFinito: (id: string) => void
