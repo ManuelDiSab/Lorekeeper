@@ -10,17 +10,16 @@ type ListaOpereProps = { opere: Opera[] }
 export default function ListaOpere({ opere }: ListaOpereProps) {
     const [ordine, setOrdine] = useState<"uscita" | "cronologico">("uscita")
 
-    const [lista, setLista] = useState<Opera[]>(opere)
-
+    const [idFiniti, setIdFiniti] = useState<string[]>([])
     function segnaComeFinito(id: string) {
-        setLista(
-            lista.map(
-                (o) => {
-                    if (o.id === id) return { ...o, stato: 'finito' }
-                    else return o
-                })
-        )
+        setIdFiniti([...idFiniti, id])
     }
+
+    const lista: Opera[] = opere.map((o) => {
+        return idFiniti.includes(o.id) ? { ...o, stato: 'finito' } : o
+    })
+
+
 
     function handleOrdine() {
         setOrdine(ordine === 'cronologico' ? 'uscita' : 'cronologico')

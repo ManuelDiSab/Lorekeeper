@@ -1,6 +1,7 @@
 "use server"
 
 import { franchise } from "./franchise"
+import { refresh } from "next/cache"
 
 export type StatoVoto = { ok: boolean, message: string }
 
@@ -20,6 +21,9 @@ export async function salvaVoto(previousState: StatoVoto, formData: FormData): P
         console.log("Operaid errato: ", operaId)
         return { ok: false, message: "Opera non trovata" }
     }
+
+    opera.voto = voto
+    refresh()
     console.log("Voto", voto, "per", opera.titolo)
-    return { ok: true, message: 'Voto ricevuto correttamente' }
+    return { ok: true, message: 'Voto salvato' }
 }
