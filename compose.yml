@@ -1,0 +1,25 @@
+#Lista delle istruzioni per avviare uno o più container
+
+#Container da avviare
+services:
+    #nome del servizio
+    db:
+        #quale programma scaricare e quale versione
+        image: postgres:18
+        #impostazioni per il programma quando parte
+        environment:
+            POSTGRES_USER: lorekeeper
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+            POSTGRES_DB: lorekeeper_db
+            #collega una porta del pc (sinistra) a una del container (destra)
+        ports:
+            - "5432:5432"
+        #salva nel volume pgdata la cartella in cui postgress scrive i dati
+        volumes:
+            - pgdata:/var/lib/postgresql
+
+#dichiara che il volume pgdata esiste
+volumes:
+
+    pgdata:
+
