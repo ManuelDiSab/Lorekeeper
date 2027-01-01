@@ -1,23 +1,23 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useTransition } from "react"
 import { Opera } from "@/app/lib/opere"
 import BottoneOrdine from "@/app/components/BottoneOrdine"
 import OperaCard from "@/app/components/OperaCard"
+import { segnaFinitoAction } from "../lib/actions"
 
 type ListaOpereProps = { opere: Opera[] }
 
 export default function ListaOpere({ opere }: ListaOpereProps) {
     const [ordine, setOrdine] = useState<"uscita" | "cronologico">("uscita")
 
-    const [idFiniti, setIdFiniti] = useState<string[]>([])
-    function segnaComeFinito(id: string) {
-        setIdFiniti([...idFiniti, id])
-    }
+    const [isPending, startTransition] = useTransition()
 
-    const lista: Opera[] = opere.map((o) => {
-        return idFiniti.includes(o.id) ? { ...o, stato: 'finito' } : o
-    })
+    function segnaComeFinito(id: string) {
+        startTransition(async () => {
+            await segnaFinitoAction(id)
+        })
+    }
 
 
 
@@ -25,12 +25,12 @@ export default function ListaOpere({ opere }: ListaOpereProps) {
         setOrdine(ordine === 'cronologico' ? 'uscita' : 'cronologico')
     }
 
-    const valide = lista.filter((o) => o.stato !== "saltato");
+    const valide = opere.filter((o) => o.stato !== "saltato");
     const finite = valide.filter((o) => o.stato === "finito");
 
     const percentuale = valide.length === 0 ? 0 : Math.round((finite.length / valide.length) * 100);
 
-    const ordinate: Opera[] = [...lista].sort((a, b) => {
+    const ordinate: Opera[] = [...opere].sort((a, b) => {
         if (ordine === 'cronologico') {
             return a.ordineCronologico - b.ordineCronologico
         }
@@ -55,6 +55,7 @@ export default function ListaOpere({ opere }: ListaOpereProps) {
         <>
             <BottoneOrdine ordine={ordine} onClick={handleOrdine} />
             <p className="text-gray-200 my-2">Completamento: {percentuale}%</p>
+            {isPending && <p className="text-gray-200 my-2">Salvataggio...</p>}
             <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 list-none p-0">
                 {
                     ordinate.length !== 0 && ordinate.map(
