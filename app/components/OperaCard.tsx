@@ -1,4 +1,5 @@
 import { Opera } from "@/app/lib/opere"
+import FormVoto from "./FormVoto";
 type OperaCardProps = {
     opera: Opera,
     onSegnaFinito: (id: string) => void
@@ -36,5 +37,6 @@ export default function OperaCard({ opera, onSegnaFinito }: OperaCardProps) {
         <button disabled={opera.stato === 'finito'} type="button" onClick={() => onSegnaFinito(opera.id)}
             className="my-4 inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 border-2 bg-green-600 text-white border-black 
             cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed">Completato</button>
+        <FormVoto operaId={opera.id} />
     </li>
 }
