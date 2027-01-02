@@ -37,5 +37,5 @@ model Opera {
   stato             StatoOpera @default(daFare)
   annoUscita        Int
   ordineCronologico Int
-  voto              Decimal?
+  voto              Float?
 }
