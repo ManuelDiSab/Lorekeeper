@@ -191,7 +191,7 @@
               "voto": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/numeric-bignumber@1",
+                  "codecId": "pg/float8@1",
                   "kind": "scalar"
                 }
               }
@@ -369,8 +369,8 @@
                   "nullable": true
                 },
                 "voto": {
-                  "codecId": "pg/numeric-bignumber@1",
-                  "dataType": "pg/numeric",
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
                   "nullable": true
                 }
               },
@@ -438,7 +438,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "fbd711ce12535530873d04a96e8127f92c8eda537ea52734f4d6f970dc908264"
+    "storageHash": "2b19f70fb8707c631297de95d916d7f6617e00a167ea97099d2d9bafa8e63fde"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",
