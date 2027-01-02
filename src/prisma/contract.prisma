@@ -1,26 +1,41 @@
 // use prisma-8
-
 capabilities {
   +postgres18
   +postgresDriver
 }
 
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+enum TipoOpera {
+  @@type("pg/text@1")
+  film
+  serie
+  libro
+  gioco
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+enum StatoOpera {
+  @@type("pg/text@1")
+  daFare = "da-fare"
+  inCorso = "in-corso"
+  finito
+  saltato
+}
+
+model Franchise {
+  id    Int     @id @default(autoincrement())
+  slug  String  @unique
+  nome  String
+  opere Opera[]
+}
+
+model Opera {
+  id                Int        @id @default(autoincrement())
+  franchise         Franchise  @relation(fields: [franchiseId], references: [id])
+  franchiseId       Int
+  titolo            String
+  tmdbId            Int?
+  tipo              TipoOpera
+  stato             StatoOpera @default(daFare)
+  annoUscita        Int
+  ordineCronologico Int
+  voto              Decimal?
 }
